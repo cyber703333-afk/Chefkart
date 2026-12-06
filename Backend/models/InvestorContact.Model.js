@@ -1,0 +1,58 @@
+// const mongoose = require('mongoose');
+
+// const InvestorContact= new mongoose.Schema({
+    
+//    fullname: { type: String, required: true },
+//     email: { type: String },
+//     city: { type: String, required: true },
+//     message: { type: String },
+//     updatedAt: { type: Date, default: Date.now }
+// });
+
+// // Middleware to update the updatedAt field before saving
+// InvestorContact.pre('save', function(next) {
+//     this.updatedAt = Date.now();
+//     next();
+// });
+
+// module.exports = mongoose.model('InvestorContact', InvestorContact);
+
+
+
+// const mongoose = require('mongoose');
+
+// const InvestorContactSchema = new mongoose.Schema({
+//     fullname: { type: String, required: true },
+//     email: { type: String },
+//     city: { type: String, required: true },
+//     message: { type: String },
+//     updatedAt: { type: Date, default: Date.now }
+// });
+
+// // Middleware to update the updatedAt field before saving
+// InvestorContactSchema.pre('save', function() {
+//     this.updatedAt = Date.now();
+// });
+
+// module.exports = mongoose.model('InvestorContact', InvestorContactSchema);
+
+
+
+
+const mongoose = require('mongoose');
+
+const InvestorContactSchema = new mongoose.Schema({
+    fullname: { type: String, required: true },
+    phone: { type: String },
+    email: { type: String },
+    city: { type: String, required: true },
+    message: { type: String },
+    updatedAt: { type: Date, default: Date.now }
+});
+
+// Middleware to update the updatedAt field before saving
+InvestorContactSchema.pre('save', function() {
+    this.updatedAt = Date.now();
+});
+
+module.exports = mongoose.model('InvestorContact', InvestorContactSchema);
